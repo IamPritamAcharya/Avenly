@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myspace/leetcode_widget/heatmap/widget_updater.dart';
+import 'package:avenly/leetcode_widget/heatmap/widget_updater.dart';
 
 class LeetCodeWidgetSection extends StatelessWidget {
   final String username;

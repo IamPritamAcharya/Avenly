@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:myspace/data/models/contest_model.dart';
-import 'package:myspace/utils/date_formatter.dart';
+import 'package:avenly/data/models/contest_model.dart';
+import 'package:avenly/utils/date_formatter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 

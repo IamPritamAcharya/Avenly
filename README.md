@@ -1,4 +1,4 @@
-# MySpace Go
+# Avenly
 
 Go modular-monolith migration.
 

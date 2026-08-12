@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:myspace/data/models/contest_model.dart';
-import 'package:myspace/ui/widgets/contest_utils.dart';
-import 'package:myspace/utils/date_formatter.dart';
+import 'package:avenly/data/models/contest_model.dart';
+import 'package:avenly/ui/widgets/contest_utils.dart';
+import 'package:avenly/utils/date_formatter.dart';
 
 class ContestCard extends StatelessWidget {
   final Contest contest;

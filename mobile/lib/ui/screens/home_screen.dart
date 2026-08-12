@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:myspace/ui/widgets/contest_list_widget.dart';
-import 'package:myspace/ui/widgets/hero_banner.dart';
-import 'package:myspace/ui/widgets/section_header.dart';
+import 'package:avenly/ui/widgets/contest_list_widget.dart';
+import 'package:avenly/ui/widgets/hero_banner.dart';
+import 'package:avenly/ui/widgets/section_header.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

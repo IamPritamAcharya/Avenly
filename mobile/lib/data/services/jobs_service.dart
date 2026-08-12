@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:myspace/app/config/api_config.dart';
-import 'package:myspace/data/models/job_search_response.dart';
+import 'package:avenly/app/config/api_config.dart';
+import 'package:avenly/data/models/job_search_response.dart';
 
 class JobsService {
   JobsService._();

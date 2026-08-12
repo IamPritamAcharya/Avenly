@@ -1,4 +1,4 @@
-module github.com/myspace/myspace-go
+module github.com/avenly/avenly-go
 
 go 1.22
 

@@ -1,4 +1,4 @@
-package com.myspace.app
+package com.avenly.app
 
 import android.appwidget.AppWidgetManager
 import android.content.Context
@@ -55,7 +55,7 @@ class HeatmapHomeWidgetProvider : HomeWidgetProvider() {
         val launchIntent = HomeWidgetLaunchIntent.getActivity(
             context,
             MainActivity::class.java,
-            Uri.parse("myspace://widget?source=heatmap")
+            Uri.parse("avenly://widget?source=heatmap")
         )
         views.setOnClickPendingIntent(R.id.root, launchIntent)
 

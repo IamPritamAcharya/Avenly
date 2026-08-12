@@ -114,7 +114,7 @@ func (s Service) codechef(ctx context.Context) ([]Contest, error) {
 	if e != nil {
 		return nil, e
 	}
-	r.Header.Set("User-Agent", "MySpace/1.0")
+	r.Header.Set("User-Agent", "Avenly/1.0")
 	z, e := s.client().Do(r)
 	if e != nil {
 		return nil, e
@@ -156,8 +156,9 @@ func (s Service) leetcodeContests(ctx context.Context) ([]Contest, error) {
 	var d struct {
 		Data struct {
 			Upcoming []struct {
-				Title, Slug string `json:"titleSlug"`
-				Start       int64  `json:"startTime"`
+				Title string `json:"title"`
+				Slug  string `json:"titleSlug"`
+				Start int64  `json:"startTime"`
 			} `json:"upcomingContests"`
 		} `json:"data"`
 	}

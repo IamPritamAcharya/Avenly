@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:myspace/controllers/navigation_controller.dart';
-import 'package:myspace/data/models/job_listing.dart';
-import 'package:myspace/data/services/jobs_service.dart';
+import 'package:avenly/controllers/navigation_controller.dart';
+import 'package:avenly/data/models/job_listing.dart';
+import 'package:avenly/data/services/jobs_service.dart';
 
 class JobsController extends GetxController {
   final jobs = <JobListing>[].obs;

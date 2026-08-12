@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:myspace/controllers/theme_controller.dart';
-import 'package:myspace/ui/widgets/leetcode_widget_section.dart';
+import 'package:avenly/controllers/theme_controller.dart';
+import 'package:avenly/ui/widgets/leetcode_widget_section.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});

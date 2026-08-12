@@ -1,6 +1,6 @@
 {
-    "name": "myspace",
-    "short_name": "myspace",
+    "name": "Avenly",
+    "short_name": "Avenly",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

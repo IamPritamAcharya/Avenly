@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:myspace/controllers/jobs_controller.dart';
-import 'package:myspace/ui/widgets/error_state.dart';
-import 'package:myspace/ui/widgets/job_card.dart';
-import 'package:myspace/ui/widgets/loading_indicator.dart';
+import 'package:avenly/controllers/jobs_controller.dart';
+import 'package:avenly/ui/widgets/error_state.dart';
+import 'package:avenly/ui/widgets/job_card.dart';
+import 'package:avenly/ui/widgets/loading_indicator.dart';
 
 class JobsScreen extends StatefulWidget {
   const JobsScreen({super.key});

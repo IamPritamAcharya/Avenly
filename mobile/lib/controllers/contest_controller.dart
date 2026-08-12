@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:myspace/data/models/contest_model.dart';
-import 'package:myspace/data/services/contest_service.dart';
+import 'package:avenly/data/models/contest_model.dart';
+import 'package:avenly/data/services/contest_service.dart';
 
 class ContestController extends GetxController {
   final contests = <Contest>[].obs;

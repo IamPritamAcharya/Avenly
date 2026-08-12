@@ -2,9 +2,9 @@ package jobs
 
 import (
 	"context"
+	"github.com/avenly/avenly-go/apps/api/modules/jobs/providers"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/myspace/myspace-go/apps/api/modules/jobs/providers"
 	"strings"
 	"time"
 )

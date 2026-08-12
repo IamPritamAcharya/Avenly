@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myspace/ui/widgets/styled_rich_text.dart';
+import 'package:avenly/ui/widgets/styled_rich_text.dart';
 
 class SectionHeader extends StatelessWidget {
   final String lightTitle;

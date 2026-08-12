@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myspace/data/models/job_listing.dart';
+import 'package:avenly/data/models/job_listing.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class JobCard extends StatelessWidget {

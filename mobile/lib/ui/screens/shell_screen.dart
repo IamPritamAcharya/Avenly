@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:myspace/controllers/navigation_controller.dart';
-import 'package:myspace/ui/screens/home_screen.dart';
-import 'package:myspace/ui/screens/explore_screen.dart';
-import 'package:myspace/ui/screens/jobs_screen.dart';
-import 'package:myspace/ui/screens/profile_screen.dart';
+import 'package:avenly/controllers/navigation_controller.dart';
+import 'package:avenly/ui/screens/home_screen.dart';
+import 'package:avenly/ui/screens/explore_screen.dart';
+import 'package:avenly/ui/screens/jobs_screen.dart';
+import 'package:avenly/ui/screens/profile_screen.dart';
 
 class ShellScreen extends StatelessWidget {
   const ShellScreen({super.key});

@@ -1,12 +1,12 @@
 services:
   - type: web
-    name: myspace-api
+    name: avenly-api
     runtime: docker
     dockerfilePath: infra/docker/Dockerfile
     healthCheckPath: /health
     envVars: [{key: DATABASE_URL, sync: false}, {key: REDIS_URL, sync: false}]
   - type: worker
-    name: myspace-worker
+    name: avenly-worker
     runtime: docker
     dockerfilePath: infra/docker/Dockerfile
     dockerBuildArgs: {TARGET: worker}

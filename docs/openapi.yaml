@@ -1,5 +1,5 @@
 openapi: 3.0.3
-info: {title: MySpace API, version: 1.0.0}
+info: {title: Avenly API, version: 1.0.0}
 paths:
   /health: {get: {responses: {'200': {description: Liveness}}}}
   /ready: {get: {responses: {'200': {description: Ready}, '503': {description: Dependency unavailable}}}}

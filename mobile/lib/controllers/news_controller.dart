@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:myspace/controllers/navigation_controller.dart';
-import 'package:myspace/data/models/news_article.dart';
-import 'package:myspace/data/services/news_service.dart';
+import 'package:avenly/controllers/navigation_controller.dart';
+import 'package:avenly/data/models/news_article.dart';
+import 'package:avenly/data/services/news_service.dart';
 
 class NewsController extends GetxController {
   final articles = <NewsArticle>[].obs;

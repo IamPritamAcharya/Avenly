@@ -20,7 +20,7 @@ void callbackDispatcher() {
 
 class HeatmapWorkmanager {
   static Future<void> initialize() async {
-    await Workmanager().initialize(callbackDispatcher, isInDebugMode: false);
+    await Workmanager().initialize(callbackDispatcher);
 
     await Workmanager().registerPeriodicTask(
       heatmapRefreshUniqueName,

@@ -3,15 +3,17 @@ package main
 import (
 	"context"
 	"encoding/json"
+	apiMiddleware "github.com/avenly/avenly-go/apps/api/middleware"
+	contestsmod "github.com/avenly/avenly-go/apps/api/modules/contests"
+	jobs "github.com/avenly/avenly-go/apps/api/modules/jobs"
+	news "github.com/avenly/avenly-go/apps/api/modules/news"
+	"github.com/avenly/avenly-go/internal/config"
 	"github.com/go-chi/chi/v5"
 	"github.com/hibiken/asynq"
 	"github.com/jackc/pgx/v5/pgxpool"
-	contestsmod "github.com/myspace/myspace-go/apps/api/modules/contests"
-	jobs "github.com/myspace/myspace-go/apps/api/modules/jobs"
-	news "github.com/myspace/myspace-go/apps/api/modules/news"
-	"github.com/myspace/myspace-go/internal/config"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/redis/go-redis/v9"
+	"log/slog"
 	"net/http"
 	"time"
 )
@@ -21,8 +23,10 @@ func Routes(db *pgxpool.Pool, c config.Config) http.Handler {
 	redisOptions, _ := redis.ParseURL(c.RedisURL)
 	queueOptions, _ := asynq.ParseRedisURI(c.RedisURL)
 	queue := asynq.NewClient(queueOptions)
-	contestService := contestsmod.Service{DB: db, Cache: redis.NewClient(redisOptions)}
-	r.Use(recoverer, requestID, cors(config.Origins(c.CORSOrigins)))
+	cache := redis.NewClient(redisOptions)
+	contestService := contestsmod.Service{DB: db, Cache: cache}
+	log := slog.Default()
+	r.Use(apiMiddleware.RequestID, apiMiddleware.Recovery(log), apiMiddleware.Logging(log), apiMiddleware.Security, apiMiddleware.CORS(config.Origins(c.CORSOrigins)), apiMiddleware.RateLimit(cache, c.RateLimit))
 	r.Get("/health", func(w http.ResponseWriter, r *http.Request) {
 		json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
 	})
@@ -47,10 +51,10 @@ func Routes(db *pgxpool.Pool, c config.Config) http.Handler {
 		v.Get("/leetcode/submissions-calender/{username}", contestService.LeetCode("calendar"))
 		v.Get("/gfg/heatmap/{handle}", contestService.GFG)
 		v.Get("/jobs/ping", func(w http.ResponseWriter, r *http.Request) {
-			json.NewEncoder(w).Encode(map[string]any{"timestamp": time.Now().UTC(), "status": 200, "message": "myspace jobs service is running"})
+			json.NewEncoder(w).Encode(map[string]any{"timestamp": time.Now().UTC(), "status": 200, "message": "Avenly jobs service is running"})
 		})
-		v.Get("/jobs/search", jobs.Repository{DB: db, Cache: redis.NewClient(redisOptions)}.Handler())
-		v.Post("/jobs/sync", jobs.SyncHandler(queue))
+		v.Get("/jobs/search", jobs.Repository{DB: db, Cache: cache}.Handler())
+		v.With(apiMiddleware.Auth(c.AuthSecret)).Post("/jobs/sync", jobs.SyncHandler(queue))
 		v.Get("/jobs/status", (jobs.Repository{DB: db}).StatusHandler())
 		v.Get("/news", news.Repository{DB: db}.Handler())
 		v.Get("/news/status", newsStatus(db))

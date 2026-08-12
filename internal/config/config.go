@@ -9,13 +9,14 @@ import (
 )
 
 type Config struct {
-	Env, Port, DatabaseURL, RedisURL, CORSOrigins, AdzunaID, AdzunaKey, GNewsKey string
-	HTTPTimeout                                                                  time.Duration
-	JobsSync, NewsSync, ContestSync                                              time.Duration
+	Env, Port, DatabaseURL, RedisURL, CORSOrigins, AdzunaID, AdzunaKey, GNewsKey, AuthSecret string
+	RateLimit                                                                                int
+	HTTPTimeout                                                                              time.Duration
+	JobsSync, NewsSync, ContestSync                                                          time.Duration
 }
 
 func Load() (Config, error) {
-	c := Config{Env: get("APP_ENV", "development"), Port: get("PORT", "8080"), DatabaseURL: os.Getenv("DATABASE_URL"), RedisURL: os.Getenv("REDIS_URL"), CORSOrigins: get("CORS_ORIGINS", "*"), AdzunaID: os.Getenv("ADZUNA_APP_ID"), AdzunaKey: os.Getenv("ADZUNA_APP_KEY"), GNewsKey: os.Getenv("GNEWS_API_KEY"), HTTPTimeout: dur("HTTP_TIMEOUT", 10*time.Second), JobsSync: dur("JOBS_SYNC_INTERVAL", time.Hour), NewsSync: dur("NEWS_SYNC_INTERVAL", time.Hour), ContestSync: dur("CONTEST_SYNC_INTERVAL", time.Hour)}
+	c := Config{Env: get("APP_ENV", "development"), Port: get("PORT", "8080"), DatabaseURL: os.Getenv("DATABASE_URL"), RedisURL: os.Getenv("REDIS_URL"), CORSOrigins: get("CORS_ORIGINS", "*"), AdzunaID: os.Getenv("ADZUNA_APP_ID"), AdzunaKey: os.Getenv("ADZUNA_APP_KEY"), GNewsKey: os.Getenv("GNEWS_API_KEY"), AuthSecret: os.Getenv("AUTH_SECRET"), RateLimit: Int("RATE_LIMIT_PER_MINUTE", 120), HTTPTimeout: dur("HTTP_TIMEOUT", 10*time.Second), JobsSync: dur("JOBS_SYNC_INTERVAL", time.Hour), NewsSync: dur("NEWS_SYNC_INTERVAL", time.Hour), ContestSync: dur("CONTEST_SYNC_INTERVAL", time.Hour)}
 	if c.DatabaseURL == "" || c.RedisURL == "" {
 		return c, fmt.Errorf("DATABASE_URL and REDIS_URL are required")
 	}

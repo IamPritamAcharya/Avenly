@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:myspace/controllers/navigation_controller.dart';
+import 'package:avenly/controllers/navigation_controller.dart';
 import 'widget_updater.dart';
 
 class WidgetLaunchBridge {
   static const MethodChannel _channel =
-      MethodChannel('com.myspace.app/widget_events');
+      MethodChannel('com.avenly.app/widget_events');
 
   static bool _configured = false;
 

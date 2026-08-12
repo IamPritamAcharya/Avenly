@@ -2,11 +2,11 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: myspace
-      POSTGRES_USER: myspace
-      POSTGRES_PASSWORD: myspace
+      POSTGRES_DB: avenly
+      POSTGRES_USER: avenly
+      POSTGRES_PASSWORD: avenly
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U myspace"]
+      test: ["CMD-SHELL", "pg_isready -U avenly"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -23,7 +23,7 @@ services:
     image: migrate/migrate:v4.18.3
     volumes:
       - ../../migrations:/migrations:ro
-    command: ["-path=/migrations", "-database=postgres://myspace:myspace@postgres:5432/myspace?sslmode=disable", "up"]
+    command: ["-path=/migrations", "-database=postgres://avenly:avenly@postgres:5432/avenly?sslmode=disable", "up"]
     depends_on:
       postgres:
         condition: service_healthy
@@ -33,7 +33,7 @@ services:
       dockerfile: infra/docker/Dockerfile
       args: { TARGET: api }
     environment:
-      DATABASE_URL: postgres://myspace:myspace@postgres:5432/myspace?sslmode=disable
+      DATABASE_URL: postgres://avenly:avenly@postgres:5432/avenly?sslmode=disable
       REDIS_URL: redis://redis:6379/0
     ports: ["8080:8080"]
     depends_on:
@@ -47,7 +47,7 @@ services:
       dockerfile: infra/docker/Dockerfile
       args: { TARGET: worker }
     environment:
-      DATABASE_URL: postgres://myspace:myspace@postgres:5432/myspace?sslmode=disable
+      DATABASE_URL: postgres://avenly:avenly@postgres:5432/avenly?sslmode=disable
       REDIS_URL: redis://redis:6379/0
     depends_on:
       migrate:

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:myspace/controllers/contest_controller.dart';
-import 'package:myspace/ui/widgets/contest_card.dart';
-import 'package:myspace/ui/widgets/error_state.dart';
-import 'package:myspace/ui/widgets/loading_indicator.dart';
+import 'package:avenly/controllers/contest_controller.dart';
+import 'package:avenly/ui/widgets/contest_card.dart';
+import 'package:avenly/ui/widgets/error_state.dart';
+import 'package:avenly/ui/widgets/loading_indicator.dart';
 
 class ContestListWidget extends StatelessWidget {
   const ContestListWidget({super.key});

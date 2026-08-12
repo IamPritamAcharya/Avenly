@@ -2,8 +2,8 @@ package main
 
 import (
 	"context"
-	"github.com/myspace/myspace-go/internal/config"
-	"github.com/myspace/myspace-go/internal/database"
+	"github.com/avenly/avenly-go/internal/config"
+	"github.com/avenly/avenly-go/internal/database"
 	"log/slog"
 	"net/http"
 	"os"

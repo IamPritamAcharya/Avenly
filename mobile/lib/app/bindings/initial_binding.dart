@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
-import 'package:myspace/controllers/navigation_controller.dart';
-import 'package:myspace/controllers/contest_controller.dart';
-import 'package:myspace/controllers/jobs_controller.dart';
-import 'package:myspace/controllers/news_controller.dart';
-import 'package:myspace/controllers/theme_controller.dart';
+import 'package:avenly/controllers/navigation_controller.dart';
+import 'package:avenly/controllers/contest_controller.dart';
+import 'package:avenly/controllers/jobs_controller.dart';
+import 'package:avenly/controllers/news_controller.dart';
+import 'package:avenly/controllers/theme_controller.dart';
 
 class InitialBinding extends Bindings {
   @override

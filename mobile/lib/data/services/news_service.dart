@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:myspace/app/config/api_config.dart';
-import 'package:myspace/data/models/news_article.dart';
+import 'package:avenly/app/config/api_config.dart';
+import 'package:avenly/data/models/news_article.dart';
 
 class NewsService {
   NewsService._();

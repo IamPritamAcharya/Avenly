@@ -1,6 +1,8 @@
 .env
 *.local
 bin/
+/api
+/worker
 coverage.out
 backup.sql
 .idea/

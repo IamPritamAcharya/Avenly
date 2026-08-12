@@ -1,4 +1,4 @@
-package com.myspace.app
+package com.avenly.app
 
 import android.content.Intent
 import android.net.Uri
@@ -7,7 +7,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
-    private val channelName = "com.myspace.app/widget_events"
+    private val channelName = "com.avenly.app/widget_events"
     private var methodChannel: MethodChannel? = null
     private var pendingWidgetLaunch: Uri? = null
 
@@ -35,7 +35,7 @@ class MainActivity : FlutterActivity() {
     private fun handleWidgetIntent(intent: Intent?) {
         val data = intent?.data ?: return
 
-        if (data.scheme == "myspace" && data.host == "widget") {
+        if (data.scheme == "avenly" && data.host == "widget") {
             if (methodChannel != null) {
                 dispatchWidgetLaunch(data)
             } else {

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:myspace/app/config/api_config.dart';
-import 'package:myspace/data/models/contest_model.dart';
+import 'package:avenly/app/config/api_config.dart';
+import 'package:avenly/data/models/contest_model.dart';
 
 class ContestService {
   ContestService._();

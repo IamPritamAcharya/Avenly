@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:myspace/controllers/news_controller.dart';
-import 'package:myspace/ui/widgets/error_state.dart';
-import 'package:myspace/ui/widgets/loading_indicator.dart';
-import 'package:myspace/ui/widgets/news_card.dart';
+import 'package:avenly/controllers/news_controller.dart';
+import 'package:avenly/ui/widgets/error_state.dart';
+import 'package:avenly/ui/widgets/loading_indicator.dart';
+import 'package:avenly/ui/widgets/news_card.dart';
 
 class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
