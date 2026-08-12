@@ -59,7 +59,8 @@ func (s Service) List(ctx context.Context) ([]Contest, error) {
 		}
 		cc, _ := s.codechef(ctx)
 		lc, _ := s.leetcodeContests(ctx)
-		out = append(cf, cc...)
+		out = append(out, cf...)
+		out = append(out, cc...)
 		out = append(out, lc...)
 		sort.Slice(out, func(i, j int) bool { return out[i].StartTime < out[j].StartTime })
 		return s.store(ctx, out)

@@ -15,6 +15,6 @@ func (r Repository) Handler() http.HandlerFunc {
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(a)
+		_ = json.NewEncoder(w).Encode(a)
 	}
 }

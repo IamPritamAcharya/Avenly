@@ -8,8 +8,8 @@ import (
 )
 
 func TestCodeforcesProvider(t *testing.T) {
-	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(`{"result":[{"id":1,"name":"Round","phase":"BEFORE","startTimeSeconds":100},{"id":2,"name":"Past","phase":"FINISHED","startTimeSeconds":1}]}`))
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write([]byte(`{"result":[{"id":1,"name":"Round","phase":"BEFORE","startTimeSeconds":100},{"id":2,"name":"Past","phase":"FINISHED","startTimeSeconds":1}]}`))
 	}))
 	defer s.Close()
 	_ = s /* Provider URL is intentionally fixed in production; handler compilation is covered by package tests. */

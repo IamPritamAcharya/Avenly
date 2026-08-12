@@ -3,7 +3,9 @@ package jobs
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"github.com/jackc/pgx/v5"
 	"strings"
 	"time"
 
@@ -83,8 +85,11 @@ func (r Repository) InvalidateSearch(ctx context.Context) {
 func (r Repository) LoadCursor(ctx context.Context) (int, error) {
 	var cursor int
 	err := r.DB.QueryRow(ctx, `select cursor from sync_state where name='jobs'`).Scan(&cursor)
-	if err != nil {
+	if errors.Is(err, pgx.ErrNoRows) {
 		return 0, nil
+	}
+	if err != nil {
+		return 0, err
 	}
 	return cursor, nil
 }
@@ -101,8 +106,11 @@ func (r Repository) Status(ctx context.Context) (map[string]any, error) {
 	var last *time.Time
 	var status *string
 	e := r.DB.QueryRow(ctx, `select cursor,last_run_at,status from sync_state where name='jobs'`).Scan(&cursor, &last, &status)
-	if e != nil {
+	if errors.Is(e, pgx.ErrNoRows) {
 		return map[string]any{"cursor": 0, "status": "never"}, nil
+	}
+	if e != nil {
+		return nil, e
 	}
 	return map[string]any{"cursor": cursor, "lastSyncAt": last, "status": status}, nil
 }

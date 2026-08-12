@@ -19,19 +19,19 @@ func (r Repository) Handler() http.HandlerFunc {
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(v)
+		_ = json.NewEncoder(w).Encode(v)
 	}
 }
 
 func SyncHandler(client *asynq.Client) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
+	return func(w http.ResponseWriter, _ *http.Request) {
 		_, e := client.Enqueue(asynq.NewTask("sync:jobs", nil), asynq.MaxRetry(3), asynq.Timeout(2*60*time.Minute))
 		if e != nil {
 			http.Error(w, "queue unavailable", 503)
 			return
 		}
 		w.WriteHeader(http.StatusAccepted)
-		json.NewEncoder(w).Encode(map[string]string{"message": "job sync enqueued"})
+		_ = json.NewEncoder(w).Encode(map[string]string{"message": "job sync enqueued"})
 	}
 }
 func (r Repository) StatusHandler() http.HandlerFunc {
@@ -39,9 +39,9 @@ func (r Repository) StatusHandler() http.HandlerFunc {
 		v, e := r.Status(q.Context())
 		if e != nil {
 			w.WriteHeader(500)
-			json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"code": "INTERNAL", "message": "status unavailable"}})
+			_ = json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"code": "INTERNAL", "message": "status unavailable"}})
 			return
 		}
-		json.NewEncoder(w).Encode(v)
+		_ = json.NewEncoder(w).Encode(v)
 	}
 }

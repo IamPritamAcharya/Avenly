@@ -12,10 +12,10 @@ func write(w http.ResponseWriter, v any, e error) {
 	w.Header().Set("Content-Type", "application/json")
 	if e != nil {
 		w.WriteHeader(502)
-		json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"code": "UPSTREAM_FAILURE", "message": "provider request failed"}})
+		_ = json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"code": "UPSTREAM_FAILURE", "message": "provider request failed"}})
 		return
 	}
-	json.NewEncoder(w).Encode(v)
+	_ = json.NewEncoder(w).Encode(v)
 }
 func (s Service) Handler(w http.ResponseWriter, r *http.Request) {
 	x, e := s.List(r.Context())

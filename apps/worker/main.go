@@ -28,15 +28,15 @@ func main() {
 		slog.Error("database", "error", e)
 		os.Exit(1)
 	}
-	defer db.Close()
 	o, e := asynq.ParseRedisURI(c.RedisURL)
 	if e != nil {
 		slog.Error("redis", "error", e)
 		os.Exit(1)
 	}
+	defer db.Close()
 	s := asynq.NewServer(o, asynq.Config{Concurrency: 5})
 	m := asynq.NewServeMux()
-	m.HandleFunc("sync:jobs", func(ctx context.Context, t *asynq.Task) error {
+	m.HandleFunc("sync:jobs", func(ctx context.Context, _ *asynq.Task) error {
 		n, e := jobsmod.SyncService{DB: db, Provider: providers.Adzuna{AppID: c.AdzunaID, AppKey: c.AdzunaKey, Country: "in"}}.SyncNext(ctx, catalog.Profiles, 8)
 		if e == nil {
 			e = (jobsmod.Repository{DB: db}).Purge(ctx, 14)
@@ -44,7 +44,7 @@ func main() {
 		slog.Info("jobs sync complete", "saved", n, "error", e)
 		return e
 	})
-	m.HandleFunc("sync:news", func(ctx context.Context, t *asynq.Task) error {
+	m.HandleFunc("sync:news", func(ctx context.Context, _ *asynq.Task) error {
 		n, e := newsmod.SyncService{DB: db, HN: newsproviders.HackerNews{MinScore: 50, TopStories: 100}}.Sync(ctx)
 		slog.Info("news sync complete", "saved", n, "error", e)
 		return e

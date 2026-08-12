@@ -28,8 +28,8 @@ func Routes(db *pgxpool.Pool, c config.Config) http.Handler {
 	contestService := contestsmod.Service{DB: db, Cache: cache}
 	log := slog.Default()
 	r.Use(apiMiddleware.RequestID, apiMiddleware.Recovery(log), apiMiddleware.Logging(log), apiMiddleware.Security, apiMiddleware.CORS(config.Origins(c.CORSOrigins)), apiMiddleware.RateLimit(cache, c.RateLimit))
-	r.Get("/health", func(w http.ResponseWriter, r *http.Request) {
-		json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
+	r.Get("/health", func(w http.ResponseWriter, _ *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
 	})
 	r.Get("/ready", func(w http.ResponseWriter, r *http.Request) {
 		x, cancel := context.WithTimeout(r.Context(), 2*time.Second)
@@ -38,7 +38,7 @@ func Routes(db *pgxpool.Pool, c config.Config) http.Handler {
 			errJSON(w, 503, "NOT_READY", "database unavailable")
 			return
 		}
-		json.NewEncoder(w).Encode(map[string]string{"status": "ready"})
+		_ = json.NewEncoder(w).Encode(map[string]string{"status": "ready"})
 	})
 	r.Handle("/metrics", promhttp.Handler())
 	r.Route("/api/v1", func(v chi.Router) {
@@ -51,8 +51,8 @@ func Routes(db *pgxpool.Pool, c config.Config) http.Handler {
 		v.Get("/leetcode/problem-solved/{username}", contestService.LeetCode("solved"))
 		v.Get("/leetcode/submissions-calender/{username}", contestService.LeetCode("calendar"))
 		v.Get("/gfg/heatmap/{handle}", contestService.GFG)
-		v.Get("/jobs/ping", func(w http.ResponseWriter, r *http.Request) {
-			json.NewEncoder(w).Encode(map[string]any{"timestamp": time.Now().UTC(), "status": 200, "message": "Avenly jobs service is running"})
+		v.Get("/jobs/ping", func(w http.ResponseWriter, _ *http.Request) {
+			_ = json.NewEncoder(w).Encode(map[string]any{"timestamp": time.Now().UTC(), "status": 200, "message": "Avenly jobs service is running"})
 		})
 		v.Get("/jobs/search", jobs.Repository{DB: db, Cache: cache}.Handler())
 		v.With(apiMiddleware.Auth(c.AuthSecret)).Post("/jobs/sync", jobs.SyncHandler(queue))
