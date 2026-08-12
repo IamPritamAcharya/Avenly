@@ -1,0 +1,12 @@
+pre-commit:
+  parallel: true
+  commands:
+    format:
+      glob: '*.go'
+      run: gofmt -w {staged_files} && git add {staged_files}
+    vet:
+      run: GOTOOLCHAIN=local go vet ./...
+pre-push:
+  commands:
+    check:
+      run: task check

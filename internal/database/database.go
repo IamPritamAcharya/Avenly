@@ -1,0 +1,13 @@
+package database
+
+import (
+	"context"
+	"github.com/jackc/pgx/v5/pgxpool"
+	"time"
+)
+
+func Open(ctx context.Context, url string) (*pgxpool.Pool, error) {
+	ctx, c := context.WithTimeout(ctx, 10*time.Second)
+	defer c()
+	return pgxpool.New(ctx, url)
+}

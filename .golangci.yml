@@ -1,0 +1,7 @@
+version: "2"
+run: {timeout: 3m}
+linters:
+  default: standard
+  enable: [bodyclose, errcheck, gocritic, govet, ineffassign, misspell, nilerr, predeclared, revive, staticcheck, unconvert, unused]
+issues:
+  exclude-dirs: [mobile]

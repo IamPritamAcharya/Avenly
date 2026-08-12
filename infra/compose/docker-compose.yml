@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: myspace
+      POSTGRES_USER: myspace
+      POSTGRES_PASSWORD: myspace
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myspace"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  migrate:
+    image: migrate/migrate:v4.18.3
+    volumes:
+      - ../../migrations:/migrations:ro
+    command: ["-path=/migrations", "-database=postgres://myspace:myspace@postgres:5432/myspace?sslmode=disable", "up"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args: { TARGET: api }
+    environment:
+      DATABASE_URL: postgres://myspace:myspace@postgres:5432/myspace?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+    ports: ["8080:8080"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+  worker:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args: { TARGET: worker }
+    environment:
+      DATABASE_URL: postgres://myspace:myspace@postgres:5432/myspace?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+volumes:
+  postgres_data:

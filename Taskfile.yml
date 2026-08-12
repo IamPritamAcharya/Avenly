@@ -1,0 +1,55 @@
+version: '3'
+silent: true
+env: { GOTOOLCHAIN: auto }
+tasks:
+  setup:
+    desc: Install developer tools and Git hooks
+    cmds: [task: tools:install, task: hooks:install]
+  dev:
+    desc: Start PostgreSQL, Redis, migrations, API, and worker with Docker Compose
+    cmd: docker compose -f infra/compose/docker-compose.yml up --build
+  'dev:up':
+    desc: Start the full local stack in the background
+    cmd: docker compose -f infra/compose/docker-compose.yml up --build --detach
+  'dev:down':
+    desc: Stop the full local stack
+    cmd: docker compose -f infra/compose/docker-compose.yml down
+  'dev:logs':
+    desc: Follow API and worker logs
+    cmd: docker compose -f infra/compose/docker-compose.yml logs --follow api worker
+  'dev:reset':
+    desc: Stop the stack and remove local database data
+    cmd: docker compose -f infra/compose/docker-compose.yml down --volumes
+  api: {desc: Run the API locally, cmd: go run ./apps/api}
+  worker: {desc: Run the Asynq worker, cmd: go run ./apps/worker}
+  test: {desc: Run all Go tests, cmd: go test ./...}
+  typecheck: {desc: Compile packages and tests without executing tests, cmd: go test -run='^$' ./...}
+  'test:unit': {cmd: go test ./... -short}
+  'test:integration': {cmd: go test -tags=integration ./...}
+  format:
+    desc: Format Go source
+    cmd: gofmt -w $(find . -name '*.go' -not -path './mobile/*') && "$(go env GOPATH)/bin/goimports" -w $(find . -name '*.go' -not -path './mobile/*')
+  'format:check':
+    cmd: test -z "$(gofmt -l $(find . -name '*.go' -not -path './mobile/*'))" && test -z "$("$(go env GOPATH)/bin/goimports" -l $(find . -name '*.go' -not -path './mobile/*'))"
+  lint:
+    desc: Run golangci-lint
+    cmd: '"$(go env GOPATH)/bin/golangci-lint" run ./...'
+  vet: {cmd: go vet ./...}
+  vuln: {cmd: '"$(go env GOPATH)/bin/govulncheck" ./...'}
+  build: {cmd: go build -buildvcs=false ./apps/api && go build -buildvcs=false ./apps/worker}
+  check:
+    desc: CI-equivalent quality gate
+    cmds: [task: format:check, task: lint, task: vet, task: test, task: build]
+  'tools:install':
+    cmds:
+      - go install golang.org/x/tools/cmd/goimports@latest
+      - go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+      - go install golang.org/x/vuln/cmd/govulncheck@latest
+      - go install github.com/evilmartians/lefthook@latest
+  'hooks:install': {cmd: '"$(go env GOPATH)/bin/lefthook" install'}
+  'docker:up': {cmd: docker compose -f infra/compose/docker-compose.yml up --build}
+  'docker:down': {cmd: docker compose -f infra/compose/docker-compose.yml down}
+  'db:migrate': {cmd: migrate -path migrations -database "$DATABASE_URL" up}
+  'db:rollback': {cmd: migrate -path migrations -database "$DATABASE_URL" down 1}
+  'db:backup': {cmd: pg_dump "$DATABASE_URL" > backup.sql}
+  'db:restore': {cmd: psql "$DATABASE_URL" < backup.sql}
