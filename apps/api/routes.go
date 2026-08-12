@@ -3,6 +3,10 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"log/slog"
+	"net/http"
+	"time"
+
 	apiMiddleware "github.com/avenly/avenly-go/apps/api/middleware"
 	contestsmod "github.com/avenly/avenly-go/apps/api/modules/contests"
 	jobs "github.com/avenly/avenly-go/apps/api/modules/jobs"
@@ -13,9 +17,6 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/redis/go-redis/v9"
-	"log/slog"
-	"net/http"
-	"time"
 )
 
 func Routes(db *pgxpool.Pool, c config.Config) http.Handler {

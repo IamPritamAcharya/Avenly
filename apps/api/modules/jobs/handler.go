@@ -2,10 +2,11 @@ package jobs
 
 import (
 	"encoding/json"
-	"github.com/hibiken/asynq"
 	"net/http"
 	"strconv"
 	"time"
+
+	"github.com/hibiken/asynq"
 )
 
 func (r Repository) Handler() http.HandlerFunc {

@@ -2,9 +2,10 @@ package contests
 
 import (
 	"encoding/json"
-	"github.com/go-chi/chi/v5"
 	"net/http"
 	"strconv"
+
+	"github.com/go-chi/chi/v5"
 )
 
 func write(w http.ResponseWriter, v any, e error) {

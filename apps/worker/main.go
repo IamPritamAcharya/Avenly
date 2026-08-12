@@ -2,6 +2,11 @@ package main
 
 import (
 	"context"
+	"log/slog"
+	"os"
+	"os/signal"
+	"syscall"
+
 	jobsmod "github.com/avenly/avenly-go/apps/api/modules/jobs"
 	"github.com/avenly/avenly-go/apps/api/modules/jobs/providers"
 	newsmod "github.com/avenly/avenly-go/apps/api/modules/news"
@@ -10,10 +15,6 @@ import (
 	"github.com/avenly/avenly-go/internal/config"
 	"github.com/avenly/avenly-go/internal/database"
 	"github.com/hibiken/asynq"
-	"log/slog"
-	"os"
-	"os/signal"
-	"syscall"
 )
 
 func main() {

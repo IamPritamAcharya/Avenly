@@ -2,14 +2,15 @@ package main
 
 import (
 	"context"
-	"github.com/avenly/avenly-go/internal/config"
-	"github.com/avenly/avenly-go/internal/database"
 	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
+
+	"github.com/avenly/avenly-go/internal/config"
+	"github.com/avenly/avenly-go/internal/database"
 )
 
 func main() {

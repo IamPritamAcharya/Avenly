@@ -4,11 +4,12 @@ import (
 	"context"
 	"crypto/sha1"
 	"fmt"
-	"github.com/avenly/avenly-go/apps/api/modules/news/providers"
-	"github.com/jackc/pgx/v5/pgxpool"
 	"net/url"
 	"strings"
 	"time"
+
+	"github.com/avenly/avenly-go/apps/api/modules/news/providers"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type SyncService struct {

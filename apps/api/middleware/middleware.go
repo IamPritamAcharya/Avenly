@@ -4,14 +4,15 @@ import (
 	"context"
 	"crypto/subtle"
 	"encoding/json"
-	"github.com/go-chi/chi/v5/middleware"
-	"github.com/redis/go-redis/v9"
 	"log/slog"
 	"net"
 	"net/http"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/go-chi/chi/v5/middleware"
+	"github.com/redis/go-redis/v9"
 )
 
 type Config struct {

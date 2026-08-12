@@ -2,11 +2,12 @@ package jobs
 
 import (
 	"context"
+	"strings"
+	"time"
+
 	"github.com/avenly/avenly-go/apps/api/modules/jobs/providers"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"strings"
-	"time"
 )
 
 type SyncService struct {
